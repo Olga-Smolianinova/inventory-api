@@ -1,0 +1,19 @@
+import type { ErrorRequestHandler, RequestHandler } from 'express';
+
+export const notFoundHandler: RequestHandler = (_req, res) => {
+  res.status(404).json({
+    error: { code: 'NOT_FOUND', message: 'Route not found' },
+  });
+};
+
+// Express recognizes an error handler by its four parameters.
+export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
+  if (res.headersSent) {
+    next(error);
+    return;
+  }
+  console.error('Unexpected error:', error);
+  res.status(500).json({
+    error: { code: 'INTERNAL_ERROR', message: 'Internal server error' },
+  });
+};
